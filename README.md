@@ -138,6 +138,6 @@ docker compose -f docker-compose.rasa.yml up -d
 
 ## Nhóm thực hiện
 
-- **Nguyễn Hải Đăng** (Nhóm trưởng): Thiết kế CSDL, xây dựng Backend API, quy tắc nghiệp vụ, kiểm thử và tích hợp Chatbot với API.
-- **Vũ Hồ Trọng Nhật**: Phát triển giao diện Web quản trị.
-- **Nguyễn Huỳnh Trúc Lam**: Xây dựng và huấn luyện Chatbot Rasa.
+* **Nguyễn Hải Đăng (Nhóm trưởng):** Triển khai CSDL, xây dựng Backend API, quy tắc nghiệp vụ, kiểm thử API/Backend và tích hợp Chatbot với API.
+* **Vũ Hồ Trọng Nhật** ([GitHub](https://github.com/vunhatvhtn-IT)): Phân tích & thiết kế hệ thống (Use-Case, ERD chuẩn 3NF), phát triển Website quản trị/bạn đọc và Mobile App (React Native), tích hợp RESTful API và xác thực JWT; thực hiện kiểm thử chức năng (Functional Testing), giao diện và phân quyền trên Web & Mobile theo bộ Test Case đã thiết kế.
+* **Nguyễn Huỳnh Trúc Lam:** Xây dựng và huấn luyện Chatbot Rasa.
