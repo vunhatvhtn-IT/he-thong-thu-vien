@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SQL Server",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/ensure-sql.ps1"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend API",
+      "type": "shell",
+      "command": "npm run dev",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/dev.ps1 -App api"
+      },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "backend",
+        "pattern": { "regexp": "^___NO_MATCH___$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "API chạy tại|Không khởi động được server|EADDRINUSE"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Web",
+      "type": "shell",
+      "command": "npm run dev",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/dev.ps1 -App web"
+      },
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "web",
+        "pattern": { "regexp": "^___NO_MATCH___$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Local:|EADDRINUSE|error when starting"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Chạy web và API",
+      "dependsOn": ["SQL Server", "Backend API", "Web"],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Rasa server",
+      "type": "shell",
+      "command": ".venv/bin/rasa run --port 5005",
+      "windows": { "command": ".venv\\Scripts\\rasa run --port 5005" },
+      "options": { "cwd": "${workspaceFolder}/chatbot" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Rasa actions",
+      "type": "shell",
+      "command": ".venv/bin/rasa run actions",
+      "windows": { "command": ".venv\\Scripts\\rasa run actions" },
+      "options": { "cwd": "${workspaceFolder}/chatbot" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Mobile (Expo)",
+      "type": "shell",
+      "command": "npx expo start",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Chạy toàn bộ hệ thống",
+      "dependsOn": ["SQL Server", "Backend API", "Web"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
